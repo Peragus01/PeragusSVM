@@ -341,7 +341,14 @@ function HomeContent({ locale }: { locale: HomeLocale }) {
       {notice && (
         <p
           role="status"
-          style={{ margin: 0, padding: "6px 12px", textAlign: "center", fontSize: 13, background: "#fff4d6", color: "#5c4300" }}
+          style={{
+            margin: 0,
+            padding: "6px 12px",
+            textAlign: "center",
+            fontSize: 13,
+            background: "#fff4d6",
+            color: "#5c4300",
+          }}
         >
           {notice}
         </p>
