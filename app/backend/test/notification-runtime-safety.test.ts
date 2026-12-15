@@ -111,7 +111,7 @@ describe("notification deployment isolation", () => {
     ).toBe("staging");
     expect(
       assertNotificationEnvironment(
-        { ...fixture("athwkklyvnaetotmancy"), OZAV_API_KEY: "ozav_sk_live_synthetic" },
+        { ...fixture("zunmwarhjgjgqewqyljq"), OZAV_API_KEY: "ozav_sk_live_synthetic" },
         { ONBOARDING_EMAIL_DEPLOYMENT_ENV: "production" },
       ),
     ).toBe("production");
@@ -200,7 +200,7 @@ it("records the failing provider stage and HTTP category without its body", asyn
 });
 
 describe("provider key follows the money mode", () => {
-  const production = { ...fixture("athwkklyvnaetotmancy"), OZAV_API_KEY: "ozav_sk_live_synthetic" };
+  const production = { ...fixture("zunmwarhjgjgqewqyljq"), OZAV_API_KEY: "ozav_sk_live_synthetic" };
   it("accepts a live key in production and refuses a test key there", () => {
     expect(
       assertNotificationEnvironment(production, { ONBOARDING_EMAIL_DEPLOYMENT_ENV: "production" }),

@@ -389,7 +389,7 @@ export const envSchema = z
         !env.DATABASE_URL ||
         env.SUPABASE_URL !==
           (env.PERAGUS_DEPLOYMENT_ENV === "production"
-            ? "https://athwkklyvnaetotmancy.supabase.co"
+            ? "https://zunmwarhjgjgqewqyljq.supabase.co"
             : "https://lybdkqkbwlfwvmmvstzi.supabase.co") ||
         env.OZAV_ONRAMP_WRITES_ENABLED ||
         env.OZAV_OFFRAMP_WRITES_ENABLED ||

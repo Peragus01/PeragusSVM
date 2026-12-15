@@ -4,7 +4,7 @@ O operador precisa de MFA (TOTP) para toda ação de dinheiro: AAL2 e código ve
 Se o autenticador for perdido, o operador fica bloqueado de ações sensíveis (isto é intencional). Não há recuperação
 automática: o reset é **manual**, pelo painel do Supabase, e deve deixar registro de auditoria.
 
-Aplica-se ao projeto de **produção** (`athwkklyvnaetotmancy`) e, com os mesmos passos, ao de staging (`lybdkqkbwlfwvmmvstzi`).
+Aplica-se ao projeto de **produção** (`zunmwarhjgjgqewqyljq`) e, com os mesmos passos, ao de staging (`lybdkqkbwlfwvmmvstzi`).
 Com operador único, quem executa o reset é o próprio responsável (dono do projeto no Supabase), o que torna o
 registro e o aviso à pessoa de confiança obrigatórios.
 

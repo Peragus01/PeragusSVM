@@ -4,7 +4,7 @@ import { OzavClientError } from "../providers/ozav-client.js";
 // production -> live); the provider key must belong to that mode.
 const projects = {
   staging: "lybdkqkbwlfwvmmvstzi",
-  production: "athwkklyvnaetotmancy",
+  production: "zunmwarhjgjgqewqyljq",
 } as const;
 export class NotificationConfigurationError extends Error {
   constructor(
