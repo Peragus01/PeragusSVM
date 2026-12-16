@@ -1,6 +1,6 @@
 # Backup e restauração do banco de produção
 
-Objetivo: ter um dump **externo** do banco de produção (projeto Supabase `athwkklyvnaetotmancy`) toda semana e provar,
+Objetivo: ter um dump **externo** do banco de produção (projeto Supabase `zunmwarhjgjgqewqyljq`) toda semana e provar,
 ao menos uma vez antes do Go/No-Go (critério 16), que ele restaura em um banco descartável. Um backup que nunca foi
 restaurado não conta.
 

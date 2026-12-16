@@ -19,7 +19,7 @@ schema de `env.ts` precisa aparecer aqui. Ao adicionar uma variável ao backend,
   produção é um erro.
 - Segredos só em variáveis seladas/secretas da plataforma. Toda variável `VITE_*` vai para o navegador: só valores públicos.
 - Cada serviço Railway (API e workers) precisa de `DATABASE_URL` do projeto Supabase do **próprio ambiente**:
-  produção `athwkklyvnaetotmancy`, staging `lybdkqkbwlfwvmmvstzi` (guarda de boot compara host, usuário e `SUPABASE_URL`).
+  produção `zunmwarhjgjgqewqyljq`, staging `lybdkqkbwlfwvmmvstzi` (guarda de boot compara host, usuário e `SUPABASE_URL`).
 - Valor do `LEGAL_REQUIRED_DOCUMENTS` (igual ao conteúdo de `docs/operations/legal-required-documents.json`; teste de
   hash em `legal-documents-hash.test.ts`), em uma linha:
 
@@ -43,9 +43,9 @@ Legenda das colunas: **Variável/ajuste**, **Valor esperado** (formato, nunca se
 | `NODE_ENV` | `production` | Modo de execução do Node. |
 | `HOST` / `PORT` | `0.0.0.0` / porta injetada pela Railway | A API precisa escutar fora do loopback. |
 | `LOG_LEVEL` | `info` | Logs estruturados sem dados pessoais. |
-| `DATABASE_URL` | URL do Postgres do projeto Supabase de produção (`athwkklyvnaetotmancy`), conexão direta ou pooler `sa-east-1` na porta 5432, banco `postgres` | Guarda de boot recusa host/usuário/projeto de outro ambiente. Segredo. |
+| `DATABASE_URL` | URL do Postgres do projeto Supabase de produção (`zunmwarhjgjgqewqyljq`), conexão direta ou pooler `sa-east-1` na porta 5432, banco `postgres` | Guarda de boot recusa host/usuário/projeto de outro ambiente. Segredo. |
 | `DATABASE_SSL` | `true` | Conexão cifrada com o Supabase. |
-| `SUPABASE_URL` | `https://athwkklyvnaetotmancy.supabase.co` | Autenticação dos usuários; precisa ser exatamente o projeto de produção. |
+| `SUPABASE_URL` | `https://zunmwarhjgjgqewqyljq.supabase.co` | Autenticação dos usuários; precisa ser exatamente o projeto de produção. |
 | `SUPABASE_PUBLISHABLE_KEY` | chave publicável (anon) do projeto de produção | Validação de token no Auth. Nunca a service-role. |
 | `OZAV_API_KEY` | `ozav_sk_live_...` (segredo; só neste ambiente) | Prefixo precisa casar com o modo live. `ozav_sk_test_` em produção impede o boot. |
 | `CUSTOMER_WEBHOOKS_ENABLED` | `true` | Recebe os eventos `transfer.*` e `verification.updated` da OZAV. |
@@ -105,7 +105,7 @@ Legenda das colunas: **Variável/ajuste**, **Valor esperado** (formato, nunca se
 | `PERAGUS_DEPLOYMENT_ENV` | `production` | Idem API; também em qualquer serviço que rode `db:migrate`. |
 | `NODE_ENV` / `LOG_LEVEL` | `production` / `info` | Padrão. |
 | `DATABASE_URL` / `DATABASE_SSL` | mesmo projeto de produção / `true` | Fila pg-boss e reconciliação no mesmo banco. |
-| `SUPABASE_URL` | `https://athwkklyvnaetotmancy.supabase.co` | Guarda de ambiente do worker de e-mails. |
+| `SUPABASE_URL` | `https://zunmwarhjgjgqewqyljq.supabase.co` | Guarda de ambiente do worker de e-mails. |
 | `OZAV_API_KEY` | `ozav_sk_live_...` | Reconciliação por GET e checagem de boot (`/v2/capabilities`). |
 | `SOLANA_RPC_URL` | RPC da Mainnet com `blockTime` | Verificação on-chain da entrega e checagem de genesis hash. |
 | `SOLANA_USDT_MINT` | `Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB` | Mint canônico. |
@@ -136,14 +136,14 @@ Legenda das colunas: **Variável/ajuste**, **Valor esperado** (formato, nunca se
 | `VITE_PERAGUS_MONEY_MODE` | `live` | Sem isto o front trata o ambiente como teste (avisos de "ambiente de testes", RPC devnet). Precisa casar com o backend. |
 | `VITE_API_BASE_URL` | `/api` (padrão) | Rota de proxy para a API. |
 | `PERAGUS_BACKEND_URL` | origem HTTPS da API de **produção** (somente servidor; sem prefixo `VITE_`) | Destino do proxy `/api`. |
-| `VITE_SUPABASE_URL` | `https://athwkklyvnaetotmancy.supabase.co` | Login e recuperação de senha. |
+| `VITE_SUPABASE_URL` | `https://zunmwarhjgjgqewqyljq.supabase.co` | Login e recuperação de senha. |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | chave publicável do projeto de produção | Pública; nunca service-role. |
 | `VITE_SOLANA_RPC_URL` | RPC pública da Mainnet (ou ausente: o padrão em live nunca é devnet) | Leitura de saldo/explorer no navegador. |
 | `VITE_DEMO_CORRIDOR_ID` / `VITE_DEMO_RECIPIENT_WALLET` / `VITE_DEMO_PAYOUT_DESTINATION_ID` | ausentes | Legado do demo do hackathon. |
 | Remover | `POSTGRES_URL`, `POSTGRES_PRISMA_URL`, `POSTGRES_URL_NON_POOLING`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_DATABASE` (qualquer `POSTGRES_*`), `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWT_SECRET` | Segredos injetados pela integração Supabase; o front não os usa. Confirmar que o build continua verde após remover e desinstalar/ajustar a integração para não reinjetar. |
 | Branch de produção | `main` | Deploy de produção só a partir da `main`. |
 
-### 1.4 Supabase — projeto de produção (`athwkklyvnaetotmancy`)
+### 1.4 Supabase — projeto de produção (`zunmwarhjgjgqewqyljq`)
 
 | Variável/ajuste | Valor esperado | Por quê |
 |---|---|---|
