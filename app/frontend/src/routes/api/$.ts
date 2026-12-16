@@ -3,6 +3,7 @@ import { documentMethods, forwardDocument } from "@/lib/peragus/document-proxy.s
 import { journeyMethods, forwardJourney } from "@/lib/peragus/journey-proxy.server";
 import { forwardPurchase, purchaseMethods } from "@/lib/peragus/purchase-proxy.server";
 import { forwardRefund, refundMethods } from "@/lib/peragus/refund-proxy.server";
+import { forwardOperator, operatorMethods } from "@/lib/peragus/operator-proxy.server";
 import { forwardCustomerRead, isCustomerReadPath } from "@/lib/peragus/customer-proxy.server";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -37,6 +38,7 @@ function isAllowedPath(splat: string) {
     journeyMethods(splat).length > 0 ||
     purchaseMethods(splat).length > 0 ||
     refundMethods(splat).length > 0 ||
+    operatorMethods(splat).length > 0 ||
     isCustomerReadPath(splat) ||
     splat === "health" ||
     splat === "public/commercial-leads" ||
@@ -66,6 +68,8 @@ async function forward({ request, params }: ProxyContext) {
       return await forwardPurchase(request, targetUrl(request, params._splat), params._splat);
     if (refundMethods(params._splat).length)
       return await forwardRefund(request, targetUrl(request, params._splat), params._splat);
+    if (operatorMethods(params._splat).length)
+      return await forwardOperator(request, targetUrl(request, params._splat), params._splat);
     if (isCustomerReadPath(params._splat))
       return await forwardCustomerRead(request, targetUrl(request, params._splat));
     const headers = new Headers({ Accept: "application/json" });

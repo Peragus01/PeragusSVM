@@ -18,6 +18,8 @@ import {
 import { BookingLink } from "@/components/institutional/booking";
 import { LeadForm } from "@/components/institutional/lead-form";
 import { useCustomerSession } from "@/lib/peragus/customer-session";
+import { useMoneyMode } from "@/lib/peragus/config";
+import { environmentNotice } from "@/lib/peragus/customer-copy";
 import {
   HomeLocaleContext,
   homeLocale,
@@ -330,11 +332,27 @@ export function PublicHome({ locale = "en" }: { locale?: HomeLocale } = {}) {
 
 function HomeContent({ locale }: { locale: HomeLocale }) {
   const t = useHomeTranslation();
+  const notice = environmentNotice(useMoneyMode());
   return (
     <div className="peragus-institutional" lang={locale}>
       <a className="ih-skip" href="#main-content">
         {t("Skip to content")}
       </a>
+      {notice && (
+        <p
+          role="status"
+          style={{
+            margin: 0,
+            padding: "6px 12px",
+            textAlign: "center",
+            fontSize: 13,
+            background: "#fff4d6",
+            color: "#5c4300",
+          }}
+        >
+          {notice}
+        </p>
+      )}
       <Header locale={locale} />
       <main id="main-content">
         <section className="ih-hero">
